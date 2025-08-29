@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Micrometer & Vernier Practice – EN–ID</title>
+    <style>
+      :root {
+        --bg: #f7fafc;
+        --card: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --accent: #2563eb;
+        --ok: #16a34a;
+        --bad: #dc2626;
+        --warn: #d97706;
+        --soft: #e2e8f0;
+        --soft2: #cbd5e1;
+        --shadow: 0 10px 20px rgba(2, 6, 23, 0.08);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Inter,
+          Arial, Apple Color Emoji, Segoe UI Emoji;
+        color: var(--ink);
+        background: var(--bg);
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0 0 0.5rem;
+      }
+      p {
+        margin: 0.25rem 0 0.75rem;
+      }
+      small {
+        color: var(--muted);
+      }
+      .app {
+        max-width: 1100px;
+        margin: 20px auto;
+        padding: 16px;
+      }
+      .title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      .badge {
+        background: var(--accent);
+        color: #fff;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 10px 0 18px;
+      }
+      .tab {
+        border: 1px solid var(--soft2);
+        background: #fff;
+        padding: 10px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.2s;
+      }
+      .tab[aria-selected="true"],
+      .tab:hover {
+        box-shadow: var(--shadow);
+        transform: translateY(-1px);
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 880px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--soft);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: var(--shadow);
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .btn {
+        appearance: none;
+        border: none;
+        background: var(--accent);
+        color: #fff;
+        padding: 10px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        box-shadow: var(--shadow);
+        transition: filter 0.15s;
+      }
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .btn.secondary {
+        background: #0ea5e9;
+      }
+      .btn.ghost {
+        background: #fff;
+        color: var(--accent);
+        border: 1px solid var(--soft2);
+      }
+      .pill {
+        border: 1px solid var(--soft2);
+        border-radius: 999px;
+        padding: 6px 10px;
+      }
+      .ok {
+        color: var(--ok);
+      }
+      .bad {
+        color: var(--bad);
+      }
+      .warn {
+        color: var(--warn);
+      }
+      details summary {
+        cursor: pointer;
+        font-weight: 600;
+        margin: 0.25rem 0;
+      }
+      .fade-in {
+        animation: fade 0.35s ease both;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .scale-wrap {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        background: #f8fafc;
+        border: 1px dashed var(--soft2);
+        border-radius: 12px;
+      }
+      .input {
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--soft2);
+        min-width: 160px;
+      }
+      .kbd {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+        background: #e5e7eb;
+        border-radius: 6px;
+        padding: 2px 6px;
+        border: 1px solid #d1d5db;
+      }
+      .list {
+        padding-left: 1rem;
+      }
+      .list li {
+        margin: 0.2rem 0;
+      }
+      .label {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .quiz-q {
+        border-left: 4px solid var(--soft2);
+        padding-left: 10px;
+        margin: 10px 0;
+      }
+      .sr {
+        position: absolute;
+        left: -9999px;
+      }
+      .tag {
+        font-size: 0.75rem;
+        background: #eef2ff;
+        border: 1px solid #c7d2fe;
+        color: #3730a3;
+        border-radius: 999px;
+        padding: 2px 8px;
+      }
+      .obj-btn {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid var(--soft2);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <div class="title">
+        <h1>Micrometer & Vernier Practice</h1>
+        <span class="badge">EN–ID</span>
+      </div>
+      <p class="label">
+        Interactive scales • Zero-error correction • Significant figures •
+        Bilingual glossary with audio • Quick quiz
+      </p>
+
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" role="tab" aria-selected="true" data-tab="tutorial">
+          Tutorial
+        </button>
+        <button
+          class="tab"
+          role="tab"
+          aria-selected="false"
+          data-tab="practice"
+        >
+          Practice
+        </button>
+        <button
+          class="tab"
+          role="tab"
+          aria-selected="false"
+          data-tab="glossary"
+        >
+          Glossary
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="quiz">
+          Quiz
+        </button>
+      </nav>
+
+      <!-- TUTORIAL -->
+      <section id="tutorial" class="fade-in">
+        <div class="grid">
+          <div class="card">
+            <h2>Reading a Vernier Caliper</h2>
+            <details open>
+              <summary>Main scale & vernier (EN)</summary>
+              <ul class="list">
+                <li>Main scale gives whole mm (sometimes 0.5 mm).</li>
+                <li>
+                  Find the <b>zero</b> on the vernier. Read the main scale just
+                  <i>left</i> of that zero.
+                </li>
+                <li>
+                  Find the vernier line that <b>aligns best</b> with a
+                  main-scale line; multiply its index by the least count
+                  (usually <b>0.02 mm</b>).
+                </li>
+                <li>
+                  Measured value = main scale + vernier reading. Apply
+                  zero-error correction if needed.
+                </li>
+              </ul>
+            </details>
+            <details>
+              <summary>Skala utama & nonius (ID)</summary>
+              <ul class="list">
+                <li>Skala utama memberi mm utuh (kadang 0,5 mm).</li>
+                <li>
+                  Temukan <b>nol</b> pada nonius. Baca skala utama tepat di
+                  <i>kiri</i> nol tersebut.
+                </li>
+                <li>
+                  Cari garis nonius yang <b>paling sejajar</b> dengan garis
+                  skala utama; kalikan nomornya dengan
+                  <b>ketelitian</b> (biasanya 0,02 mm).
+                </li>
+                <li>
+                  Nilai ukur = skala utama + bacaan nonius. Terapkan koreksi
+                  <i>zero error</i> bila perlu.
+                </li>
+              </ul>
+            </details>
+            <p><span class="tag">Least count (LC) vernier: 0.02 mm</span></p>
+          </div>
+          <div class="card">
+            <h2>Reading a Micrometer Screw Gauge</h2>
+            <details open>
+              <summary>Sleeve & thimble (EN)</summary>
+              <ul class="list">
+                <li>
+                  Sleeve (main scale): 0.5 mm per short tick, 1.0 mm per number.
+                </li>
+                <li>Thimble has 50 divisions → LC = <b>0.01 mm</b>.</li>
+                <li>
+                  Measured value = sleeve reading + thimble reading (index ×
+                  0.01 mm).
+                </li>
+              </ul>
+            </details>
+            <details>
+              <summary>Larastangan & putar (ID)</summary>
+              <ul class="list">
+                <li>Larastangan (skala utama): 0,5 mm per garis pendek.</li>
+                <li>
+                  Putar (thimble) memiliki 50 divisi → LC = <b>0,01 mm</b>.
+                </li>
+                <li>
+                  Nilai ukur = bacaan larastangan + bacaan putar (nomor × 0,01
+                  mm).
+                </li>
+              </ul>
+            </details>
+            <p><span class="tag">Least count (LC) micrometer: 0.01 mm</span></p>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 16px">
+          <h2>Zero Error Correction</h2>
+          <p>
+            EN: If the jaws/spindle read not exactly 0 when closed, note the
+            <b>zero error</b> and subtract/add it from the observed reading. (+)
+            zero error means instrument reads high; subtract it. (−) means reads
+            low; add it.
+          </p>
+          <p>
+            ID: Jika terbaca bukan 0 saat tertutup, catat <b>zero error</b> lalu
+            kurangi/tambah dari bacaan. Error (+) artinya alat terbaca lebih
+            besar; kurangi. Error (−) artinya terbaca lebih kecil; tambahkan.
+          </p>
+          <p>
+            <span class="tag">Sig figs tip</span> – Express answer to the
+            precision of the least count.
+          </p>
+        </div>
+      </section>
+
+      <!-- PRACTICE -->
+      <section id="practice" hidden class="fade-in">
+        <div class="grid">
+          <!-- Vernier Panel -->
+          <div class="card" id="vernierCard">
+            <div class="row" style="justify-content: space-between">
+              <h2>Vernier Caliper</h2>
+              <div class="row">
+                <span class="label">Objects:</span>
+                <button class="btn obj-btn" data-obj="A">A</button>
+                <button class="btn obj-btn" data-obj="B">B</button>
+                <button class="btn obj-btn" data-obj="C">C</button>
+                <button class="btn ghost" id="v-random">Randomize</button>
+              </div>
+            </div>
+            <div class="scale-wrap" aria-label="vernier scale display">
+              <svg
+                id="vernierSVG"
+                width="640"
+                height="140"
+                viewBox="0 0 640 140"
+                role="img"
+                aria-label="Vernier caliper scale"
+              ></svg>
+            </div>
+            <div class="row" style="margin-top: 10px">
+              <label
+                >Observed reading (mm):
+                <input
+                  id="v-input"
+                  class="input"
+                  inputmode="decimal"
+                  placeholder="e.g. 12.34"
+              /></label>
+              <label
+                >Zero error (mm):
+                <input id="v-zero" class="input" inputmode="decimal" value="0"
+              /></label>
+              <button class="btn" id="v-check">Check</button>
+              <button class="btn secondary" id="v-show">Show answer</button>
+            </div>
+            <p id="v-feedback" class="label"></p>
+            <small
+              >LC = 0.02 mm • Tolerance: ±0.02 mm • Sig figs checked.</small
+            >
+          </div>
+
+          <!-- Micrometer Panel -->
+          <div class="card" id="microCard">
+            <div class="row" style="justify-content: space-between">
+              <h2>Micrometer</h2>
+              <div class="row">
+                <span class="label">Objects:</span>
+                <button class="btn obj-btn" data-obj="A">A</button>
+                <button class="btn obj-btn" data-obj="B">B</button>
+                <button class="btn obj-btn" data-obj="C">C</button>
+                <button class="btn ghost" id="m-random">Randomize</button>
+              </div>
+            </div>
+            <div class="scale-wrap" aria-label="micrometer scale display">
+              <svg
+                id="microSVG"
+                width="640"
+                height="160"
+                viewBox="0 0 640 160"
+                role="img"
+                aria-label="Micrometer scale"
+              ></svg>
+            </div>
+            <div class="row" style="margin-top: 10px">
+              <label
+                >Observed reading (mm):
+                <input
+                  id="m-input"
+                  class="input"
+                  inputmode="decimal"
+                  placeholder="e.g. 8.57"
+              /></label>
+              <label
+                >Zero error (mm):
+                <input id="m-zero" class="input" inputmode="decimal" value="0"
+              /></label>
+              <button class="btn" id="m-check">Check</button>
+              <button class="btn secondary" id="m-show">Show answer</button>
+            </div>
+            <p id="m-feedback" class="label"></p>
+            <small
+              >LC = 0.01 mm • Tolerance: ±0.01 mm • Sig figs checked.</small
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- GLOSSARY -->
+      <section id="glossary" hidden class="fade-in">
+        <div class="card">
+          <h2>Bilingual Glossary • Glosarium Dwibahasa</h2>
+          <table style="width: 100%; border-collapse: collapse">
+            <thead>
+              <tr
+                style="text-align: left; border-bottom: 1px solid var(--soft2)"
+              >
+                <th>English</th>
+                <th>Bahasa Indonesia</th>
+                <th>Definition</th>
+                <th>Audio</th>
+              </tr>
+            </thead>
+            <tbody id="glossBody"></tbody>
+          </table>
+          <p class="label">
+            Uses your browser's speech (Web Speech API). If no voice is
+            installed, audio may vary.
+          </p>
+        </div>
+      </section>
+
+      <!-- QUIZ -->
+      <section id="quiz" hidden class="fade-in">
+        <div class="card">
+          <h2>Quick Quiz</h2>
+          <div id="quizArea"></div>
+          <div class="row" style="margin-top: 10px">
+            <button class="btn" id="quizSubmit">Submit Quiz</button>
+            <button class="btn ghost" id="quizReset">Reset</button>
+          </div>
+          <p id="quizResult" class="label"></p>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // Utility helpers
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+      const rnd = (min, max) => Math.random() * (max - min) + min;
+      const roundTo = (v, step) => Math.round(v / step) * step;
+      const fmt = (v, dec = 2) => Number(v).toFixed(dec);
+
+      // Tabs
+      $$(".tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $$(".tab").forEach((b) => b.setAttribute("aria-selected", "false"));
+          btn.setAttribute("aria-selected", "true");
+          ["tutorial", "practice", "glossary", "quiz"].forEach((id) => {
+            const s = document.getElementById(id);
+            s.hidden = btn.dataset.tab !== id;
+          });
+        });
+      });
+
+      /* ---------------- VERNIER ----------------
+  Model: main scale (mm) 0..150; vernier 0..1 mm with LC = 0.02 mm (50 divisions)
+  We'll display around the chosen reading for clarity.
+*/
+      const vState = { value: 12.34, zero: 0, tol: 0.02, lc: 0.02 };
+      function genVernierValue(obj) {
+        // Objects A/B/C have typical sizes; add small randomization to avoid memorizing
+        const base = { A: rnd(10, 20), B: rnd(30, 45), C: rnd(5, 12) }[
+          obj || "A"
+        ];
+        // Snap to LC of 0.02 mm
+        vState.value = Number(roundTo(base, vState.lc).toFixed(2));
+        drawVernier();
+      }
+
+      function drawVernier() {
+        const svg = $("#vernierSVG");
+        const width = 640,
+          height = 140;
+        svg.innerHTML = "";
+        const NS = "http://www.w3.org/2000/svg";
+        const g = (name, attrs = {}) => {
+          const el = document.createElementNS(NS, name);
+          for (const k in attrs) el.setAttribute(k, attrs[k]);
+          return el;
+        };
+        const add = (el) => svg.appendChild(el);
+
+        // Background
+        add(
+          g("rect", {
+            x: 10,
+            y: 20,
+            width: 620,
+            height: 20,
+            fill: "#fff",
+            stroke: "#cbd5e1",
+          })
+        ); // Main scale bar
+        add(
+          g("rect", {
+            x: 10,
+            y: 70,
+            width: 300,
+            height: 20,
+            fill: "#fff",
+            stroke: "#cbd5e1",
+          })
+        ); // Vernier bar
+
+        const centerV = vState.value; // true reading (without zero error)
+        // Choose a window around reading (±6 mm)
+        const msStart = Math.max(0, Math.floor(centerV) - 6);
+        const msEnd = msStart + 12;
+        const pxPerMm = 620 / (msEnd - msStart);
+
+        // Draw main scale ticks & numbers
+        for (let mm = msStart; mm <= msEnd; mm += 0.5) {
+          const x = 10 + (mm - msStart) * pxPerMm;
+          const isInt = Math.abs(mm - Math.round(mm)) < 1e-9;
+          const h = isInt ? 16 : 10;
+          add(
+            g("line", {
+              x1: x,
+              y1: 20,
+              y2: 36,
+              x2: x,
+              stroke: "#0f172a",
+              "stroke-width": isInt ? 2 : 1,
+            })
+          );
+          if (isInt) {
+            const t = g("text", {
+              x: x + 2,
+              y: 16,
+              "font-size": 10,
+              fill: "#0f172a",
+            });
+            t.textContent = mm;
+            add(t);
+          }
+        }
+
+        // Compute where vernier zero sits relative to window
+        const zeroErr = Number($("#v-zero")?.value || 0);
+        const observed = centerV + zeroErr; // what the instrument shows when measuring
+        const vZeroX = 10 + (observed - msStart) * pxPerMm;
+
+        // Draw vernier zero marker
+        add(
+          g("line", {
+            x1: vZeroX,
+            y1: 60,
+            y2: 92,
+            x2: vZeroX,
+            stroke: "#2563eb",
+            "stroke-width": 2,
+          })
+        );
+
+        // Vernier ticks (50 divisions over 49 main divisions ⇒ 0.02 mm LC). We'll draw 0..1 mm vernier.
+        const verLen = 300;
+        const verStart = clamp(vZeroX - 150, 10, 10 + 620 - verLen);
+        add(
+          g("rect", {
+            x: verStart,
+            y: 70,
+            width: verLen,
+            height: 20,
+            fill: "#eef2ff",
+            stroke: "#c7d2fe",
+          })
+        );
+        for (let i = 0; i <= 50; i++) {
+          const x = verStart + (i / 50) * verLen;
+          const h = i % 5 === 0 ? 12 : 8;
+          add(
+            g("line", {
+              x1: x,
+              y1: 70,
+              y2: 70 + h,
+              x2: x,
+              stroke: "#3730a3",
+              "stroke-width": i % 5 === 0 ? 2 : 1,
+            })
+          );
+          if (i % 10 === 0) {
+            const t = g("text", {
+              x: x + 2,
+              y: 104,
+              "font-size": 10,
+              fill: "#3730a3",
+            });
+            t.textContent = i;
+            add(t);
+          }
+        }
+
+        // Determine which vernier line aligns with a main scale tick (simulate perfect alignment for true value)
+        // vernier index = (true reading - floor to 0.02 step relative) / 0.02 fractional part
+        // Compute fractional part relative to 1 mm
+        const frac = ((centerV / vState.lc) | 0) * vState.lc; // nearest lower step already implicit
+        const rem = centerV - Math.floor(centerV);
+        const verIndex = Math.round((rem % 1) / vState.lc) % 50; // 0..49
+
+        const alignX = verStart + (verIndex / 50) * verLen;
+        add(
+          g("line", {
+            x1: alignX,
+            y1: 68,
+            y2: 110,
+            x2: alignX,
+            stroke: "#16a34a",
+            "stroke-width": 2,
+            "stroke-dasharray": "3 2",
+          })
+        );
+
+        // Legend
+        const t1 = g("text", {
+          x: 12,
+          y: 120,
+          "font-size": 12,
+          fill: "#0f172a",
+        });
+        t1.textContent = `True value: ${centerV.toFixed(
+          2
+        )} mm  |  Zero error: ${zeroErr >= 0 ? "+" : ""}${zeroErr.toFixed(
+          2
+        )} mm  |  Observed: ${observed.toFixed(2)} mm`;
+        add(t1);
+      }
+
+      $("#v-check").addEventListener("click", () => {
+        const ans = Number(($("#v-input").value || "").replace(",", "."));
+        const zero = Number(($("#v-zero").value || "0").replace(",", "."));
+        const corrected = ans - zero; // subtract (+) zero error, add if negative
+        const ok = Math.abs(corrected - vState.value) <= vState.tol + 1e-9;
+        const sigOk = checkSigFigs($("#v-input").value, vState.lc);
+        $("#v-feedback").innerHTML = ok
+          ? `✅ Correct within ±${vState.tol.toFixed(
+              2
+            )} mm. Corrected = <b>${fmt(corrected, 2)}</b> mm${
+              sigOk
+                ? ""
+                : ' · <span class="warn">Check significant figures.</span>'
+            }`
+          : `❌ Not within tolerance. Corrected = <b>${fmt(
+              corrected,
+              2
+            )}</b> mm; true = <b>${fmt(vState.value, 2)}</b> mm${
+              !sigOk ? ' · <span class="warn">Sig figs off.</span>' : ""
+            }`;
+      });
+      $("#v-show").addEventListener("click", () => {
+        const zero = Number(($("#v-zero").value || "0").replace(",", "."));
+        const observed = vState.value + zero;
+        $("#v-input").value = fmt(observed, 2);
+        $("#v-feedback").textContent =
+          "Filled observed reading. Now press Check to apply zero-error correction & tolerance.";
+      });
+      $("#v-random").addEventListener("click", () => {
+        genVernierValue(["A", "B", "C"][Math.floor(Math.random() * 3)]);
+        $("#v-feedback").textContent = "";
+        $("#v-input").value = "";
+      });
+      $("#vernierCard").addEventListener("click", (e) => {
+        if (e.target.matches(".obj-btn")) {
+          genVernierValue(e.target.dataset.obj);
+          $("#v-feedback").textContent = "";
+          $("#v-input").value = "";
+        }
+      });
+
+      /* ---------------- MICROMETER ---------------- */
+      const mState = { value: 8.57, zero: 0, tol: 0.01, lc: 0.01 };
+      function genMicroValue(obj) {
+        const base = { A: rnd(6, 12), B: rnd(2, 9), C: rnd(15, 25) }[
+          obj || "A"
+        ];
+        mState.value = Number(roundTo(base, mState.lc).toFixed(2));
+        drawMicro();
+      }
+
+      function drawMicro() {
+        const svg = $("#microSVG");
+        svg.innerHTML = "";
+        const NS = "http://www.w3.org/2000/svg";
+        const g = (n, a = {}) => {
+          const el = document.createElementNS(NS, n);
+          for (const k in a) el.setAttribute(k, a[k]);
+          return el;
+        };
+        const add = (el) => svg.appendChild(el);
+
+        // Sleeve
+        add(
+          g("rect", {
+            x: 20,
+            y: 20,
+            width: 420,
+            height: 24,
+            fill: "#fff",
+            stroke: "#cbd5e1",
+          })
+        );
+        // 0.5 mm ticks
+        const start = 0,
+          end = 30;
+        const px = 420 / (end - start);
+        for (let mm = start; mm <= end; mm += 0.5) {
+          const x = 20 + (mm - start) * px;
+          const isInt = Math.abs(mm - Math.round(mm)) < 1e-9;
+          add(
+            g("line", {
+              x1: x,
+              y1: 20,
+              y2: isInt ? 40 : 34,
+              x2: x,
+              stroke: "#0f172a",
+              "stroke-width": isInt ? 2 : 1,
+            })
+          );
+          if (isInt) {
+            const t = g("text", {
+              x: x + 2,
+              y: 16,
+              "font-size": 10,
+              fill: "#0f172a",
+            });
+            t.textContent = mm;
+            add(t);
+          }
+        }
+
+        const zeroErr = Number($("#m-zero")?.value || 0);
+        const trueV = mState.value;
+        const observed = trueV + zeroErr;
+
+        // Sleeve reading is integer mm plus 0.5 if thimble window shows below line; to keep simple, show a marker at trueV's sleeve position
+        const sleeveRead = Math.floor(trueV) + (trueV % 1 >= 0.5 ? 0.5 : 0);
+        const markX = 20 + (sleeveRead - start) * px;
+        add(
+          g("rect", {
+            x: markX - 2,
+            y: 44,
+            width: 4,
+            height: 10,
+            fill: "#2563eb",
+          })
+        );
+
+        // Thimble drum
+        add(
+          g("circle", {
+            cx: 520,
+            cy: 80,
+            r: 58,
+            fill: "#fff",
+            stroke: "#cbd5e1",
+          })
+        );
+        add(
+          g("circle", {
+            cx: 520,
+            cy: 80,
+            r: 54,
+            fill: "#f8fafc",
+            stroke: "#e5e7eb",
+          })
+        );
+        // 50 divisions
+        for (let i = 0; i < 50; i++) {
+          const ang = (i / 50) * 2 * Math.PI - Math.PI / 2;
+          const x1 = 520 + Math.cos(ang) * 50,
+            y1 = 80 + Math.sin(ang) * 50;
+          const x2 = 520 + Math.cos(ang) * (i % 5 === 0 ? 40 : 45),
+            y2 = 80 + Math.sin(ang) * (i % 5 === 0 ? 40 : 45);
+          add(
+            g("line", {
+              x1: x1,
+              y1: y1,
+              x2: x2,
+              y2: y2,
+              stroke: "#111827",
+              "stroke-width": i % 5 === 0 ? 2 : 1,
+            })
+          );
+          if (i % 10 === 0) {
+            const tx = 520 + Math.cos(ang) * 33,
+              ty = 80 + Math.sin(ang) * 33;
+            const t = g("text", {
+              x: tx - 4,
+              y: ty + 4,
+              "font-size": 10,
+              fill: "#111827",
+            });
+            t.textContent = i;
+            add(t);
+          }
+        }
+        // Alignment index (reading line)
+        add(
+          g("line", {
+            x1: 520,
+            y1: 8,
+            x2: 520,
+            y2: 24,
+            stroke: "#16a34a",
+            "stroke-width": 3,
+          })
+        );
+
+        // Indicate correct thimble index for trueV fractional part (0.01 mm per div)
+        const frac = Math.round(
+          (trueV - Math.floor(trueV) - (trueV % 1 >= 0.5 ? 0.5 : 0)) / mState.lc
+        );
+        const i = ((frac % 50) + 50) % 50; // 0..49
+        const ang = (i / 50) * 2 * Math.PI - Math.PI / 2;
+        const dotx = 520 + Math.cos(ang) * 48,
+          doty = 80 + Math.sin(ang) * 48;
+        add(g("circle", { cx: dotx, cy: doty, r: 3, fill: "#16a34a" }));
+
+        const t1 = g("text", {
+          x: 22,
+          y: 140,
+          "font-size": 12,
+          fill: "#0f172a",
+        });
+        t1.textContent = `True value: ${trueV.toFixed(2)} mm  |  Zero error: ${
+          zeroErr >= 0 ? "+" : ""
+        }${zeroErr.toFixed(2)} mm  |  Observed: ${observed.toFixed(2)} mm`;
+        add(t1);
+      }
+
+      $("#m-check").addEventListener("click", () => {
+        const ans = Number(($("#m-input").value || "").replace(",", "."));
+        const zero = Number(($("#m-zero").value || "0").replace(",", "."));
+        const corrected = ans - zero;
+        const ok = Math.abs(corrected - mState.value) <= mState.tol + 1e-9;
+        const sigOk = checkSigFigs($("#m-input").value, mState.lc);
+        $("#m-feedback").innerHTML = ok
+          ? `✅ Correct within ±${mState.tol.toFixed(
+              2
+            )} mm. Corrected = <b>${fmt(corrected, 2)}</b> mm${
+              sigOk
+                ? ""
+                : ' · <span class="warn">Check significant figures.</span>'
+            }`
+          : `❌ Not within tolerance. Corrected = <b>${fmt(
+              corrected,
+              2
+            )}</b> mm; true = <b>${fmt(mState.value, 2)}</b> mm${
+              !sigOk ? ' · <span class="warn">Sig figs off.</span>' : ""
+            }`;
+      });
+      $("#m-show").addEventListener("click", () => {
+        const zero = Number(($("#m-zero").value || "0").replace(",", "."));
+        const observed = mState.value + zero;
+        $("#m-input").value = fmt(observed, 2);
+        $("#m-feedback").textContent =
+          "Filled observed reading. Now press Check to apply zero-error correction & tolerance.";
+      });
+      $("#m-random").addEventListener("click", () => {
+        genMicroValue(["A", "B", "C"][Math.floor(Math.random() * 3)]);
+        $("#m-feedback").textContent = "";
+        $("#m-input").value = "";
+      });
+      $("#microCard").addEventListener("click", (e) => {
+        if (e.target.matches(".obj-btn")) {
+          genMicroValue(e.target.dataset.obj);
+          $("#m-feedback").textContent = "";
+          $("#m-input").value = "";
+        }
+      });
+
+      /* ---------- Significant figures checker ----------
+   Rule: answer should be rounded to LC precision (2 d.p. for 0.01/0.02). We check decimal places.
+*/
+      function checkSigFigs(inputStr, lc) {
+        if (!inputStr) return false;
+        const s = inputStr.trim().replace(",", ".");
+        if (!/^[-+]?\d*(?:\.\d+)?$/.test(s)) return false;
+        const decs = (s.split(".")[1] || "").length;
+        const req =
+          lc === 0.01
+            ? 2
+            : lc === 0.02
+            ? 2
+            : (String(lc).split(".")[1] || "").length; // typical
+        return decs === req; // strict equal to LC precision
+      }
+
+      /* ---------------- Glossary with audio ---------------- */
+      const terms = [
+        {
+          en: "vernier",
+          id: "nonius",
+          def: "A small auxiliary scale for precise readings on a main scale.",
+        },
+        {
+          en: "micrometer",
+          id: "mikrometer",
+          def: "Screw gauge instrument with 0.01 mm least count.",
+        },
+        {
+          en: "least count",
+          id: "ketelitian skala",
+          def: "The smallest value that can be measured by an instrument.",
+        },
+        {
+          en: "accuracy",
+          id: "ketepatan",
+          def: "Closeness of a measured value to the true value.",
+        },
+      ];
+      function renderGlossary() {
+        const tbody = $("#glossBody");
+        tbody.innerHTML = "";
+        terms.forEach((t, i) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td>${t.en}</td><td>${t.id}</td><td>${t.def}</td>
+      <td class="row"><button class="btn ghost" data-say="${t.en}" data-lang="en-US">EN 🔊</button>
+      <button class="btn ghost" data-say="${t.id}" data-lang="id-ID">ID 🔊</button></td>`;
+          tbody.appendChild(tr);
+        });
+        tbody.addEventListener("click", (e) => {
+          if (e.target.matches("button[data-say]")) {
+            const utter = new SpeechSynthesisUtterance(e.target.dataset.say);
+            utter.lang = e.target.dataset.lang;
+            speechSynthesis.speak(utter);
+          }
+        });
+      }
+
+      /* ---------------- Quiz ---------------- */
+      const quizQ = [
+        {
+          type: "mc",
+          q: "“Least count” berarti…",
+          options: [
+            "nilai terbesar alat",
+            "nilai terkecil yang dapat diukur",
+            "selisih dua bacaan",
+            "kesalahan sistematis",
+          ],
+          ans: 1,
+        },
+        {
+          type: "mc",
+          q: "Pada mikrometer, 50 divisi pada thimble setara…",
+          options: [
+            "0,5 mm",
+            "1 mm",
+            "0,01 mm tiap divisi",
+            "0,1 mm tiap divisi",
+          ],
+          ans: 2,
+        },
+        {
+          type: "mc",
+          q: "Zero error +0,03 mm. Apa yang dilakukan?",
+          options: [
+            "Tambahkan ke bacaan",
+            "Kurangkan dari bacaan",
+            "Abaikan",
+            "Kalikan 2",
+          ],
+          ans: 1,
+        },
+        {
+          type: "readV",
+          q: "Baca nilai pada vernier ini (observed).",
+          gen: () => {
+            const tmp = vState.value;
+            const z = 0.04;
+            vState.value = roundTo(rnd(12, 16), 0.02);
+            $("#v-zero").value = fmt(z, 2);
+            drawVernier();
+            const obs = vState.value + z;
+            return { true: vState.value, observed: obs };
+          },
+        },
+        {
+          type: "readM",
+          q: "Baca nilai pada mikrometer ini (observed).",
+          gen: () => {
+            const tmp = mState.value;
+            const z = -0.02;
+            mState.value = roundTo(rnd(7, 11), 0.01);
+            $("#m-zero").value = fmt(z, 2);
+            drawMicro();
+            const obs = mState.value + z;
+            return { true: mState.value, observed: obs };
+          },
+        },
+      ];
+      let quizCtx = {};
+      function renderQuiz() {
+        const box = $("#quizArea");
+        box.innerHTML = "";
+        quizCtx = {};
+        quizQ.forEach((item, idx) => {
+          const div = document.createElement("div");
+          div.className = "quiz-q";
+          if (item.type === "mc") {
+            div.innerHTML =
+              `<p><b>Q${idx + 1}.</b> ${item.q}</p>` +
+              item.options
+                .map((op, i) => {
+                  return `<label style="display:block;margin:4px 0"><input type="radio" name="q${idx}" value="${i}"> ${op}</label>`;
+                })
+                .join("");
+          } else if (item.type === "readV" || item.type === "readM") {
+            const d = item.gen();
+            quizCtx[idx] = d; // store true/observed
+            const inputId = `quizIn${idx}`;
+            div.innerHTML = `<p><b>Q${idx + 1}.</b> ${
+              item.q
+            } <span class="tag">Use zero-error correction!</span></p>
+      <p class="label">Observed shown on instrument. Enter <b>observed reading</b> (mm). Correction will be applied automatically when grading.</p>
+      <input id="${inputId}" class="input" placeholder="e.g. ${fmt(
+              d.observed,
+              2
+            )}">`;
+          }
+          box.appendChild(div);
+        });
+      }
+
+      $("#quizSubmit").addEventListener("click", () => {
+        let score = 0,
+          total = quizQ.length;
+        let msgs = [];
+        quizQ.forEach((item, idx) => {
+          if (item.type === "mc") {
+            const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+            if (sel && Number(sel.value) === item.ans) {
+              score++;
+            } else {
+              msgs.push(`Q${idx + 1} ❌`);
+            }
+          } else if (item.type === "readV") {
+            const val = Number(
+              (document.getElementById(`quizIn${idx}`).value || "").replace(
+                ",",
+                "."
+              )
+            );
+            const corrected = val - Number($("#v-zero").value || 0);
+            if (
+              Math.abs(corrected - quizCtx[idx].true) <= vState.tol + 1e-9 &&
+              checkSigFigs(String(val), vState.lc)
+            )
+              score++;
+            else msgs.push(`Q${idx + 1} ❌`);
+          } else if (item.type === "readM") {
+            const val = Number(
+              (document.getElementById(`quizIn${idx}`).value || "").replace(
+                ",",
+                "."
+              )
+            );
+            const corrected = val - Number($("#m-zero").value || 0);
+            if (
+              Math.abs(corrected - quizCtx[idx].true) <= mState.tol + 1e-9 &&
+              checkSigFigs(String(val), mState.lc)
+            )
+              score++;
+            else msgs.push(`Q${idx + 1} ❌`);
+          }
+        });
+        $("#quizResult").innerHTML = `Score: <b>${score}/${total}</b> ${
+          msgs.length ? " • Review: " + msgs.join(", ") : " ✅ Great job!"
+        }<br><small>Reading items require correct tolerance and significant figures.</small>`;
+      });
+      $("#quizReset").addEventListener("click", () => {
+        renderQuiz();
+        $("#quizResult").textContent = "";
+      });
+
+      // Init
+      renderGlossary();
+      genVernierValue("A");
+      genMicroValue("A");
+      renderQuiz();
+    </script>
+  </body>
+</html>
